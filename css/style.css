@@ -5,3 +5,208 @@
 @media(max-width:800px){.container{width:min(100% - 36px,var(--max))}.menu-toggle{display:grid;place-items:center;width:40px;height:40px}.nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 24px 24px;background:rgba(8,13,24,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-link{padding:11px 0;font-size:13px}.nav-link.active:after{display:none}.nav-resume{justify-content:center;margin-top:10px}.hero{padding:60px 0 85px}.hero-grid{grid-template-columns:1fr;gap:35px}.hero-copy{max-width:650px}.hero-visual{height:390px}.portrait-frame{height:330px;width:260px}.orbit-one{width:360px}.orbit-two{width:420px}.floating-card{right:calc(50% - 180px);bottom:45px}.photo-caption{left:calc(50% - 145px);bottom:0}.hero-photo-wash{inset:0 0 25% 20%;opacity:.12}.scroll-cue{display:none}.section-pad{padding:82px 0}.about-grid{grid-template-columns:1fr;gap:30px}.skills-grid{grid-template-columns:repeat(2,1fr)}.projects-grid{grid-template-columns:1fr}.project-visual{height:220px}.contact-panel{grid-template-columns:1fr;gap:30px}.contact-copy h2{max-width:600px}}
 @media(max-width:520px){.container{width:calc(100% - 32px)}.nav{height:68px}.nav-links{top:68px}.hero{padding-top:48px}.hero h1{font-size:58px;letter-spacing:-3px}.hero h2{font-size:22px}.hero-description{font-size:13px}.hero-actions{align-items:stretch}.hero-actions .button{flex:1;font-size:10px;padding:12px 10px}.hero-meta{gap:12px;font-size:10px}.hero-visual{height:350px}.portrait-frame{height:300px;width:230px}.orbit-one{width:315px}.orbit-two{width:365px}.floating-card{right:0;bottom:36px}.photo-caption{left:0;bottom:-4px}.section-pad{padding:70px 0}.section-heading{margin-bottom:32px}.section-heading h2,.contact-copy h2{font-size:33px}.section-intro{font-size:12px}.about-copy .lead-copy{font-size:17px}.about-copy p{font-size:12px}.skills-grid{grid-template-columns:1fr 1fr;gap:10px}.skill-card{padding:16px}.skill-card h3{font-size:13px;margin:16px 0 12px}.tag-list span,.project-tags span{font-size:9px;padding:4px 7px}.project-content{padding:18px}.project-content h3{font-size:17px}.timeline{margin-left:5px}.timeline-item{grid-template-columns:1fr;gap:8px;padding-left:22px}.timeline-date{padding:0}.timeline-card{padding:17px}.timeline-heading h3{font-size:15px}.education-grid{grid-template-columns:1fr}.education-card{padding:20px}.contact-panel{padding:23px 17px;border-radius:16px}.contact-form{padding:17px}.footer-inner{gap:12px}.footer-inner>p{order:3;width:100%}.footer-links{margin-left:auto}.footer-inner small{order:4}.achievement-card{padding:14px;gap:12px}.achievement-card h3{font-size:12px}.achievement-card p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Personal photography identity, hero background, subtle collage & About portrait */
+main { position: relative; }
+.section { z-index: 1; }
+
+.hero-photo-wash {
+  inset: 0;
+  left: 0;
+  opacity: .32;
+  background-image:
+    linear-gradient(90deg, var(--bg) 0%, rgba(8, 13, 24, .92) 40%, rgba(8, 13, 24, .46) 76%, rgba(8, 13, 24, .82) 100%),
+    linear-gradient(180deg, rgba(8, 13, 24, .45) 0%, transparent 22%, transparent 78%, var(--bg) 100%),
+    url("../images/profile.png");
+  background-repeat: no-repeat;
+  background-size: auto 108%;
+  background-position: 82% 8%;
+  filter: none;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 38%, black 75%, rgba(0, 0, 0, .75) 100%);
+  animation: heroBgDrift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroBgDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(0, -10px, 0) scale(1.025); }
+}
+
+.portrait-frame {
+  background: radial-gradient(circle at 50% 24%, rgba(109, 156, 255, .24), #0f1b2e 72%);
+}
+
+.profile-photo {
+  object-position: center top;
+  filter: none;
+}
+
+/* Subtle background photo gallery */
+.bg-photo-collage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.collage-layer {
+  position: absolute;
+  background-repeat: no-repeat;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  will-change: transform, opacity;
+}
+
+.collage-one {
+  top: 12vh;
+  right: -2vw;
+  width: min(420px, 42vw);
+  height: 76vh;
+  opacity: .065;
+  background-image:
+    linear-gradient(180deg, var(--bg), transparent 24%, transparent 76%, var(--bg)),
+    url("../images/profile.png");
+  background-size: auto 92%;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse at 55% 45%, black 25%, transparent 76%);
+  animation: collageFloatA 22s ease-in-out infinite alternate;
+}
+
+.collage-two {
+  bottom: 4vh;
+  left: -3vw;
+  width: min(340px, 34vw);
+  height: 440px;
+  opacity: .055;
+  background-image:
+    linear-gradient(90deg, rgba(8, 13, 24, .35), var(--bg)),
+    url("../images/profile-portrait.png");
+  background-size: cover;
+  background-position: center top;
+  border-radius: 28px;
+  mask-image: radial-gradient(ellipse at 45% 45%, black 22%, transparent 74%);
+  animation: collageFloatB 26s ease-in-out infinite alternate;
+}
+
+.collage-three {
+  top: 52vh;
+  right: 12vw;
+  width: 220px;
+  height: 280px;
+  opacity: .04;
+  background-image:
+    linear-gradient(180deg, rgba(8, 13, 24, .2), var(--bg)),
+    url("../images/profile-portrait.png");
+  background-size: cover;
+  background-position: center top;
+  border-radius: 22px;
+  mask-image: radial-gradient(circle, black 24%, transparent 74%);
+  animation: collageFloatA 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes collageFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-8px, -14px, 0) scale(1.02); }
+}
+
+@keyframes collageFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(10px, -12px, 0) scale(1.02); }
+}
+
+/* About section portrait */
+.about-grid {
+  grid-template-columns: .78fr 1.22fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.about-portrait-wrap {
+  position: relative;
+}
+
+.about-portrait-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 1.5px;
+  background: linear-gradient(140deg, rgba(109, 156, 255, .62), rgba(114, 213, 232, .24) 48%, rgba(109, 156, 255, .08));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .42), 0 0 48px rgba(71, 127, 224, .16);
+}
+
+.about-portrait-card::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 18.5px;
+  background: radial-gradient(circle at 50% 24%, rgba(71, 127, 224, .28), #0d1729 74%);
+  z-index: 0;
+}
+
+.about-portrait-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 18.5px;
+}
+
+.about-facts {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 28px;
+}
+
+@media (max-width: 1000px) {
+  .about-grid {
+    gap: 36px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-photo-wash {
+    inset: 0;
+    opacity: .18;
+    background-position: center 12%;
+    background-size: auto 88%;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-portrait-wrap {
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .collage-two,
+  .collage-three {
+    opacity: .035;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-photo-wash {
+    background-position: 62% 10%;
+    background-size: auto 82%;
+    opacity: .15;
+  }
+
+  .about-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .collage-one {
+    opacity: .04;
+    background-size: auto 52vh;
+    background-position: 110% 18%;
+  }
+
+  .collage-two,
+  .collage-three {
+    display: none;
+  }
+}
